@@ -1,0 +1,25 @@
+name: Continuous Deployment (CD)
+
+on:
+  push:
+    branches: [ "main" ] # Akan berjalan otomatis saat ada push/merge ke branch main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js (Jika proyek menggunakan Node.js)
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      # --- BAGIAN INI HARUS DISESUAIKAN DENGAN PLATFORM TIM ANDA ---
+      - name: Simulasi Deployment
+        run: |
+          echo "Memulai proses deployment ke environment produksi..."
+          echo "Jika Anda menggunakan Vercel/Netlify, ganti langkah ini dengan action yang sesuai."
+          echo "Deployment berhasil disimulasikan!"
